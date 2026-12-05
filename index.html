@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shyfal F — Software Developer Portfolio</title>
+<meta name="description" content="Portfolio of Shyfal F, Computer Science and Engineering student at KPR Institute of Engineering and Technology. Java, full-stack, Salesforce and cloud projects.">
+<meta property="og:title" content="Shyfal F — Building Ideas Into Digital Experiences">
+<meta property="og:description" content="SIH-winning LactaCura, ₹10,000-funded Bus Tracking System, and more.">
+<meta name="theme-color" content="#171717">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/profile-cutout.png">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#171717;--bg2:#242424;--coral:#E96749;--peach:#F5C9BB;--text:#F5F3F0;--mute:#9a9792;--line:rgba(245,243,240,.12);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+section{padding:clamp(80px,12vw,150px) 0}
+h2{font-size:clamp(2.4rem,7vw,5.5rem);line-height:1;letter-spacing:-.03em;font-weight:700;margin-bottom:56px;max-width:12ch}
+h2 .w{display:inline-block;overflow:hidden;vertical-align:top;margin-right:.22em}
+h2 .w>span{display:inline-block}
+.mute{color:var(--mute)}
+.tag{display:inline-block;font-size:.8rem;padding:4px 12px;border:1px solid var(--line);border-radius:99px;color:var(--peach);margin:0 6px 6px 0;transition:.3s var(--ease)}
+.tag:hover{background:var(--coral);border-color:var(--coral);color:#171717}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:99px;font-weight:500;border:1px solid var(--coral);transition:.4s var(--ease);cursor:pointer;font:inherit;font-weight:500}
+.btn.fill{background:var(--coral);color:#171717}
+.btn.fill:hover{background:var(--peach);border-color:var(--peach)}
+.btn.line{background:none;color:var(--text);border-color:var(--line)}
+.btn.line:hover{border-color:var(--coral);color:var(--coral)}
+.btn[aria-disabled=true]{opacity:.45;cursor:not-allowed;pointer-events:none}
+.ul{background:linear-gradient(var(--coral),var(--coral)) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ease)}
+.ul:hover,.ul.on{background-size:100% 1px}
+/* nav */
+nav{position:fixed;top:14px;left:0;right:0;z-index:50;padding:0 clamp(12px,3vw,32px)}
+.pill{max-width:1300px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:58px;padding:0 8px 0 24px;border:1px solid var(--line);border-radius:99px;background:rgba(23,23,23,.82);backdrop-filter:blur(14px);transition:background .4s}
+.logo{font-family:Anton,sans-serif;font-size:1.35rem;letter-spacing:.01em;text-transform:uppercase}.logo b{color:var(--coral);font-weight:400}
+#links{display:flex;gap:6px;list-style:none;font-size:.92rem}
+#links a{display:block;padding:6px 14px;color:var(--mute);border-radius:99px;transition:color .3s}
+#links a:hover,#links a.on{color:var(--text)}
+#links a.on{box-shadow:inset 0 -2px 0 var(--coral);border-radius:0}
+.pill .btn{padding:11px 24px;font-size:.92rem}
+/* hero */
+#home{min-height:100svh;padding:0;position:relative;overflow:hidden;background:radial-gradient(60% 55% at 50% 72%,rgba(233,103,73,.16),transparent 70%),var(--bg2)}
+.hero{position:relative;max-width:1300px;margin:0 auto;min-height:100svh;padding:112px clamp(20px,4.5vw,64px) 0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;column-gap:24px}
+.hi{color:var(--coral);letter-spacing:.3em;font-size:.8rem;font-weight:700;margin-bottom:6px}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(5rem,17vw,16rem);line-height:.88;letter-spacing:.005em;white-space:nowrap}
+h1 em{font-style:normal;color:var(--coral);margin-left:.12em}
+.h-top{grid-column:1/-1}
+.meta{grid-column:2;grid-row:1;justify-self:end;align-self:start;display:flex;flex-direction:column;align-items:flex-end;gap:16px;position:absolute;right:clamp(20px,4.5vw,64px);top:120px;z-index:3}
+.avail{display:inline-flex;align-items:center;gap:10px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:11px 18px;border:1px solid var(--line);border-radius:99px;background:var(--bg)}
+.avail:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--coral)}
+.soc{display:flex;gap:22px;color:var(--mute);font-size:.95rem}.soc a:hover{color:var(--text)}
+.left{grid-column:1;grid-row:3;align-self:end;padding-bottom:44px;max-width:min(340px,28vw);position:relative;z-index:3}
+.type{font-size:1.15rem;min-height:1.8em;color:var(--peach)}.type i{display:inline-block;width:2px;height:1.1em;background:var(--coral);vertical-align:-3px;margin-left:3px;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+.desc{margin:16px 0 26px;color:var(--mute)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.tagl{grid-column:2;grid-row:3;align-self:end;justify-self:end;text-align:right;padding-bottom:40px;font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(2.2rem,5.6vw,5.2rem);line-height:.92;position:relative;z-index:3}
+.tagl span{display:block}.tagl span:last-child{color:var(--coral)}
+.stage{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(36vw,470px);aspect-ratio:1/1.12;z-index:2}
+.disc{position:absolute;top:0;left:0;width:100%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 25%,#e96749,#a8432f 55%,#3a2520)}
+.disc:after{content:"";position:absolute;top:18%;right:6%;width:30px;height:30px;border:1px solid var(--coral);border-radius:50%}
+.stage img{position:absolute;bottom:0;left:0;width:100%;height:auto;display:block}
+.scroll{position:absolute;bottom:0;left:50%;width:1px;height:34px;z-index:4;background:linear-gradient(var(--coral),transparent)}
+/* about */
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:60px}
+.about p{margin-bottom:18px;max-width:58ch;color:#d6d3ce}
+.quote{font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.2;color:var(--peach);margin-top:34px;max-width:20ch}
+.ach{display:grid;gap:16px;align-content:start}
+.ach div{background:var(--bg2);border-radius:24px;padding:28px;border:1px solid var(--line)}
+.ach div:nth-child(2){margin-left:36px;background:linear-gradient(135deg,rgba(233,103,73,.25),var(--bg2))}
+.ach strong{display:block;font-size:clamp(1.6rem,3.2vw,2.3rem);line-height:1.1;letter-spacing:-.02em;margin-bottom:6px}
+.ach span{color:var(--mute);font-size:.95rem}
+/* skills */
+#skills{background:var(--bg2);border-radius:48px 48px 0 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:28px;transition:.5s var(--ease)}
+.card:hover{border-color:var(--coral);transform:translateY(-4px)}
+.card h3{font-size:1.1rem;margin-bottom:16px;color:var(--peach)}
+.card.wide{grid-column:span 2}
+/* experience */
+.tl{position:relative;padding-left:36px;max-width:860px}
+.tl:before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.job{position:relative;margin-bottom:56px}
+.job:before{content:"";position:absolute;left:-36px;top:10px;width:11px;height:11px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 6px var(--bg)}
+.job .when{color:var(--coral);font-size:.9rem}
+.job h3{font-size:clamp(1.5rem,3vw,2.2rem);letter-spacing:-.02em;line-height:1.15;margin:4px 0}
+.job .co{color:var(--mute);margin-bottom:14px}
+.job ul{margin:16px 0 0 18px;color:#d6d3ce}.job li{margin-bottom:6px}
+/* projects */
+#projects{background:var(--bg2)}
+.pg{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.proj{background:var(--bg);border:1px solid var(--line);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;transition:.5s var(--ease)}
+.proj:hover{border-color:rgba(233,103,73,.6)}
+.p1{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+.p2{grid-column:span 7}.p3{grid-column:span 5}
+.vis{position:relative;min-height:260px;overflow:hidden;background:#101010}
+.vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.vis.lt{background:#eef2f6}.vis.lt img{object-fit:contain;padding:10px}
+.proj:hover .vis img{transform:scale(1.05)}
+.p2 .vis,.p3 .vis{min-height:300px}
+.pb{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;gap:14px;flex:1}
+.pb .cat{color:var(--mute);font-size:.88rem}
+.pb h3{font-size:clamp(1.6rem,3vw,2.5rem);letter-spacing:-.025em;line-height:1.1}
+.badge{align-self:flex-start;background:rgba(233,103,73,.15);color:var(--peach);border:1px solid rgba(233,103,73,.5);border-radius:99px;padding:5px 14px;font-size:.85rem}
+.pb ul{margin-left:18px;color:#d6d3ce;font-size:.95rem}
+.pb .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.pb .btn{padding:10px 20px;font-size:.9rem}
+/* edu */
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:56px}
+.edu .card{padding:34px}
+.edu .big{font-size:clamp(3rem,7vw,5rem);line-height:1;color:var(--coral);letter-spacing:-.04em;font-weight:700}
+.cert{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cert .card{padding:22px}
+.cert small{color:var(--mute);display:block;margin-top:6px}
+.cert .card{display:flex;flex-direction:column}
+.cert .top{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:6px}
+.chip{flex:none;background:#fff;border-radius:12px;width:108px;height:56px;padding:11px 14px;display:grid;place-items:center}.chip img{width:100%;height:100%;object-fit:contain;display:block}
+.cert .done{color:#6fcf8a}.cert .prog{border-style:dashed;border-color:var(--coral)}.cert .prog em{color:var(--coral);font-style:normal}
+/* contact */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.big-mail{font-size:clamp(1.6rem,4vw,3rem);letter-spacing:-.03em;line-height:1.1;word-break:break-word}
+.cr{display:grid;gap:22px}
+.ci a,.ci p{display:block;padding:16px 0;border-bottom:1px solid var(--line);font-size:1.15rem}
+.ci small{display:block;color:var(--mute);font-size:.8rem}
+.sign{margin-top:100px;font-size:clamp(1.5rem,4vw,3rem);letter-spacing:-.03em;color:var(--peach)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer .l{display:flex;gap:20px}
+/* preloader + cursor */
+#pre{position:fixed;inset:0;background:var(--bg);z-index:100;display:grid;place-items:center;font-size:clamp(2rem,6vw,4rem);font-weight:700;letter-spacing:-.04em}
+#pre b{color:var(--coral)}
+.cur{position:fixed;top:0;left:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid var(--coral);border-radius:50%;pointer-events:none;z-index:99;opacity:0;transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),background .3s}
+.cur.h{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(233,103,73,.12)}
+@media (hover:none){.cur{display:none}}
+@media (max-width:900px){
+.hero,.about,.cg,.edu,.p1{grid-template-columns:1fr}
+.hero{display:flex;flex-direction:column;padding-top:132px;min-height:auto}
+.meta{position:static;align-items:flex-start;margin:18px 0 0}
+.left{max-width:none;order:3;padding:0 0 28px}
+.stage{position:relative;left:auto;transform:none;width:min(78vw,380px);margin:10px auto 0;order:2}
+.tagl{order:4;text-align:left;justify-self:start;padding-bottom:56px}
+.grid3,.cert{grid-template-columns:1fr 1fr}.card.wide{grid-column:1/-1}
+.p2,.p3{grid-column:1/-1}
+nav{top:8px}
+.pill{flex-wrap:wrap;height:auto;padding:10px 10px 8px 18px;border-radius:26px;row-gap:4px}
+#links{order:3;width:100%;overflow-x:auto;scrollbar-width:none;margin:0 -4px}#links::-webkit-scrollbar{display:none}
+#links a{white-space:nowrap;padding:6px 11px}
+.pill .btn{padding:8px 18px}
+.ach div:nth-child(2){margin-left:0}
+}
+@media (max-width:560px){.grid3,.cert{grid-template-columns:1fr}h1{font-size:22vw}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="pre" aria-hidden="true">Shyfal<b>.</b></div>
+<div class="cur" aria-hidden="true"></div>
+
+<nav id="nav" aria-label="Main">
+<div class="pill">
+<a href="#home" class="logo" aria-label="Shyfal F home">Shyfal <b>F</b></a>
+<ul id="links">
+<li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li>
+</ul>
+<a class="btn fill" href="https://drive.google.com/file/d/16h00XtYLQdK1pTcPjPifWis5WM-MlqoP/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+</div>
+</nav>
+
+<main>
+<section id="home"><div class="hero">
+<div class="h-top"><p class="hi rv">HELLO, I'M</p><h1 class="rv" aria-label="Shyfal F">Shyfal<em>F</em></h1></div>
+<div class="meta rv"><span class="avail">Open to Internship Opportunities</span><span class="soc"><a href="https://github.com/shyfal" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/shyfal" target="_blank" rel="noopener">LinkedIn ↗</a></span></div>
+<div class="left">
+<p class="type rv" aria-live="off"><span id="typed"></span><i></i></p>
+<p class="desc rv">Computer Science Engineering student passionate about software development, full-stack applications, and innovative technology solutions.</p>
+<div class="cta rv"><a class="btn fill" href="#projects">Explore My Work ↗</a><a class="btn line" href="#contact">Let's Connect</a></div>
+</div>
+<p class="tagl rv"><span>Building</span><span>Ideas</span><span>Into Digital</span><span>Experiences.</span></p>
+<div class="stage" id="stage"><div class="disc"></div><img src="assets/profile-cutout.png" alt="Portrait of Shyfal F in a navy blazer" width="900" height="900" fetchpriority="high"></div>
+</div><span class="scroll" aria-hidden="true"></span></section>
+
+<section id="about"><div class="wrap">
+<h2>More Than Just Code.</h2>
+<div class="about">
+<div>
+<p>I'm Shyfal F, a Computer Science and Engineering student at KPR Institute of Engineering and Technology, Coimbatore, passionate about software development, technology, and building solutions that create real-world impact.</p>
+<p>I enjoy exploring Java programming, full-stack web development, Salesforce development, cloud computing, and emerging technologies. I believe in learning by doing, and I keep improving through internships, hackathons, and practical projects, including web and mobile applications built with teams.</p>
+<p>My career goal is to become a skilled software developer who turns innovative ideas into efficient, reliable, and scalable applications.</p>
+<p class="quote">“Consistency, curiosity, and continuous learning are the keys to growth.”</p>
+</div>
+<div class="ach">
+<div><strong>Internal SIH 2026 Winner</strong><span>Internal Smart India Hackathon – LactaCura (ChillKan).</span></div>
+<div><strong>₹10,000 Seed Funding</strong><span>Campus Innovation Hackathon – Smart College Bus Tracking System.</span></div>
+<div><strong>Merit Scholarship Recipient</strong><span>Pursuing engineering education through a merit-based scholarship.</span></div>
+</div>
+</div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+<h2>Technologies I Work With.</h2>
+<div class="grid3" id="skillgrid"></div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+<h2>Where I've Gained Experience.</h2>
+<div class="tl">
+<article class="job">
+<span class="when">June 2026</span>
+<h3>Mobile App Developer Intern</h3>
+<p class="co">Merida Tech Minds, Bangalore</p>
+<span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Firebase</span><span class="tag">REST APIs</span>
+<ul><li>Developed a cross-platform Expense Tracker application using Flutter and Dart.</li><li>Designed responsive interfaces using Material UI.</li><li>Implemented CRUD operations for expense management.</li><li>Integrated Firebase Authentication and Cloud Firestore.</li><li>Performed testing and debugging to improve application performance.</li></ul>
+</article>
+<article class="job">
+<span class="when">December 2025 – January 2026</span>
+<h3>Web Developer Intern</h3>
+<p class="co">IO Solutions Pvt. Ltd., Coimbatore</p>
+<span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span>
+<ul><li>Developed responsive web application interfaces.</li><li>Improved frontend components and usability.</li><li>Performed functional testing and debugging.</li><li>Gained practical experience in web development.</li></ul>
+</article>
+</div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+<h2>Selected Works &amp; Innovations.</h2>
+<div class="pg">
+
+<article class="proj p1">
+<div class="vis lt"><img src="assets/lactacura.jpg" alt="Labelled cross-section of the LactaCura milk chiller showing PCM cartridges, PUF insulation, aluminium inner container and jute sleeve" loading="lazy" width="1204" height="654"></div>
+<div class="pb">
+<span class="cat">Hardware Innovation | Agriculture &amp; FoodTech</span>
+<h3>LactaCura (ChillKan)</h3>
+<span class="badge">Internal Smart India Hackathon 2026 Winner</span>
+<p>A low-cost, lightweight, power-free milk-chilling solution that helps small-scale dairy farmers preserve milk quality during transportation, especially where electricity is limited.</p>
+<ul><li>Passive two-stage cooling using Phase Change Material (PCM) and jute-based evaporative cooling.</li><li>PUF insulation to reduce heat transfer.</li><li>Reusable PCM cartridges and a food-grade aluminium inner container.</li><li>Temperature indicator; operates without external electricity.</li></ul>
+<p class="mute"><strong style="color:var(--text);font-weight:500">My contribution:</strong> product design, technical development, and presentation.</p>
+<div><span class="tag">PCM Cooling</span><span class="tag">PUF Insulation</span><span class="tag">SolidWorks</span></div>
+</div>
+</article>
+
+<article class="proj p2">
+<div class="vis"><img src="assets/bus-tracking.jpg" alt="Smart College Bus Tracking and Notification System banner with a phone showing live bus arrival" loading="lazy" width="1400" height="700"></div>
+<div class="pb">
+<span class="cat">Application Development | Smart Transportation</span>
+<h3>Smart College Bus Tracking &amp; Notification System</h3>
+<span class="badge">₹10,000 Seed Funding – Campus Innovation Hackathon</span>
+<p>A GPS-enabled bus tracking and notification application for KPR Institute of Engineering and Technology, improving transport monitoring and communication between students, parents, and the institution.</p>
+<ul><li>Live GPS-based bus tracking with ETA updates.</li><li>Geofencing and automated notifications.</li><li>College email and OTP authentication.</li><li>Driver trip controls and AI-based number plate recognition.</li></ul>
+</div>
+</article>
+
+<article class="proj p3">
+<div class="vis"><img src="assets/fixit-kpr.jpg" alt="FixIt KPR login screen" loading="lazy" width="1300" height="627"></div>
+<div class="pb">
+<span class="cat">Web Development | Campus Management</span>
+<h3>FixIt KPR</h3>
+<p>A college complaint management website where students report campus problems and administrators manage them efficiently.</p>
+<ul><li>Student login and complaint submission.</li><li>Admin dashboard.</li><li>Complaint tracking and management.</li></ul>
+<div><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+</div>
+</article>
+
+</div>
+<p class="mute" style="margin-top:22px">More of my code is on <a class="ul on" href="https://github.com/shyfal" target="_blank" rel="noopener">GitHub</a>.</p>
+</div></section>
+
+<section id="education"><div class="wrap">
+<h2>My Academic Journey.</h2>
+<div class="edu">
+<div class="card">
+<h3>Bachelor of Engineering – Computer Science and Engineering</h3>
+<p class="mute">KPR Institute of Engineering and Technology, Coimbatore, Tamil Nadu</p>
+<p style="margin-top:10px">2024 – 2028 (Expected Graduation)</p>
+</div>
+<div class="card" style="background:linear-gradient(135deg,rgba(233,103,73,.22),var(--bg2))">
+<p class="mute">Current CGPA</p><p class="big">8.05</p>
+<p style="margin-top:10px">Merit scholarship recipient.</p>
+</div>
+</div>
+<div class="cert">
+<div class="card"><div class="top"><span class="chip"><img src="assets/cisco.png" alt="Cisco NetAcad logo" loading="lazy"></span><strong>Introduction to Networks</strong></div><small>Cisco NetAcad</small><small class="done">Completed</small></div>
+<div class="card"><div class="top"><span class="chip"><img src="assets/cisco.png" alt="Cisco NetAcad logo" loading="lazy"></span><strong>Switching, Routing, and Wireless Essentials</strong></div><small>Cisco NetAcad</small><small class="done">Completed</small></div>
+<div class="card"><div class="top"><span class="chip"><img src="assets/nptel.png" alt="NPTEL logo" loading="lazy"></span><strong>Introduction to Industry 4.0 and IoT</strong></div><small>NPTEL (Elite-Silver)</small><small class="done">Completed</small></div>
+<div class="card"><div class="top"><span class="chip"><img src="assets/nptel.png" alt="NPTEL logo" loading="lazy"></span><strong>Digital Transformation and Technological Innovation</strong></div><small>NPTEL (Elite-Gold)</small><small class="done">Completed</small></div>
+<div class="card"><div class="top"><span class="chip"><img src="assets/aws.png" alt="AWS logo" loading="lazy"></span><strong>AWS Cloud Practitioner Essentials</strong></div><small>AWS</small><small class="done">Completed</small></div>
+<div class="card prog"><div class="top"><span class="chip"><img src="assets/salesforce.png" alt="Salesforce logo" loading="lazy"></span><strong>Salesforce Platform Developer I</strong></div><small>Salesforce</small><small><em>In progress</em></small></div>
+</div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<h2>Let's Build Something Together.</h2>
+<div class="cg">
+<div class="cr">
+<p class="mute" style="max-width:44ch">I'm always excited to connect with fellow developers, explore internship opportunities, collaborate on innovative projects, and discuss new ideas.</p>
+<a class="big-mail ul on" href="mailto:shyfal201@gmail.com">shyfal201@gmail.com</a>
+<div class="cta"><a class="btn fill" href="mailto:shyfal201@gmail.com">Email me</a><a class="btn line" href="tel:+917339446784">Call +91 7339446784</a></div>
+</div>
+<div class="ci">
+<a href="https://www.linkedin.com/in/shyfal" target="_blank" rel="noopener"><small>LinkedIn</small>linkedin.com/in/shyfal</a>
+<a href="https://github.com/shyfal" target="_blank" rel="noopener"><small>GitHub</small>github.com/shyfal</a>
+<a href="tel:+917339446784"><small>Phone</small>+91 7339446784</a>
+<p><small>Location</small>Coimbatore, Tamil Nadu, India</p>
+</div>
+</div>
+<p class="sign">Designed &amp; Built by Shyfal F.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<span>© <span id="yr"></span> Shyfal F. All rights reserved.</span>
+<span class="l"><a class="ul" href="https://www.linkedin.com/in/shyfal" target="_blank" rel="noopener">LinkedIn</a><a class="ul" href="https://github.com/shyfal" target="_blank" rel="noopener">GitHub</a><a class="ul" href="mailto:shyfal201@gmail.com">Email</a></span>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasGsap=typeof gsap!=='undefined';
+$('#yr').textContent=new Date().getFullYear();
+
+/* skills */
+const skills={
+"Programming Languages":["Java","Python","C"],
+"Frontend Development":["HTML5","CSS3","JavaScript","React.js","Bootstrap"],
+"Backend Development":["Node.js","Express.js","RESTful APIs"],
+"Database Management":["MongoDB","MySQL"],
+"Cloud & DevOps":["AWS EC2","AWS IAM","Docker"],
+"Salesforce Development":["Salesforce CRM","Apex","SOQL","Lightning","Salesforce Administration"],
+"Core Computer Science":["Data Structures and Algorithms","Object-Oriented Programming","Database Management Systems"],
+"Tools & Platforms":["Git","GitHub","VS Code","Power BI","Jupyter Notebook","Figma"]};
+$('#skillgrid').innerHTML=Object.entries(skills).map(([k,v],i)=>`<div class="card${i==5||i==7?' wide':''}"><h3>${k}</h3>${v.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`).join('');
+
+/* headings: word-by-word */
+$$('h2').forEach(h=>{h.setAttribute('aria-label',h.textContent);h.innerHTML=h.textContent.split(' ').map(w=>`<span class="w" aria-hidden="true"><span>${w}</span></span>`).join(' ')});
+
+/* typing */
+const roles=["Aspiring Software Developer","Full-Stack Developer","Java Programmer","Cloud Technology Enthusiast","Salesforce Developer"];
+const te=$('#typed');
+if(reduce){te.textContent=roles[0]}else{let r=0,c=0,d=false;(function tick(){const w=roles[r];te.textContent=w.slice(0,c);if(!d&&c==w.length){d=true;return setTimeout(tick,1600)}if(d&&c==0){d=false;r=(r+1)%roles.length}c+=d?-1:1;setTimeout(tick,d?30:65)})()}
+
+/* nav */
+const links=$$('#links a');
+const secs=$$('main section');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>io.observe(s));
+
+/* smooth scroll */
+let lenis=null;
+if(!reduce&&typeof Lenis!=='undefined'&&hasGsap){
+ lenis=new Lenis({duration:1.1,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t))});
+ gsap.registerPlugin(ScrollTrigger);lenis.on('scroll',ScrollTrigger.update);
+ gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+}
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();lenis?lenis.scrollTo(t,{offset:-60}):t.scrollIntoView({behavior:reduce?'auto':'smooth'})}));
+
+/* intro + scroll animations */
+const pre=$('#pre');
+function hidePre(){pre.remove()}
+if(!hasGsap||reduce){hidePre()}
+else{
+ gsap.registerPlugin(ScrollTrigger);
+ const ease='power3.out';
+ gsap.set('.rv',{y:30,opacity:0});gsap.set('#stage',{yPercent:14,opacity:0});
+ gsap.timeline({defaults:{ease}})
+  .from('#pre',{duration:.01})
+  .to('#pre',{yPercent:-100,duration:.8,delay:.7,ease:'power3.inOut',onComplete:hidePre})
+  .to('.rv',{y:0,opacity:1,duration:.9,stagger:.09},'-=.35')
+  .to('#stage',{yPercent:0,opacity:1,duration:1.3,ease:'power3.out'},'-=1.1');
+ setTimeout(hidePre,3500); // safety: never block content
+ $$('h2').forEach(h=>gsap.from($$('.w>span',h),{yPercent:110,duration:.9,ease,stagger:.08,scrollTrigger:{trigger:h,start:'top 85%'}}));
+ const reveal=(sel,o={})=>$$(sel).forEach(el=>gsap.from(el,{y:40,opacity:0,duration:.9,ease,scrollTrigger:{trigger:el,start:'top 88%'},...o}));
+ reveal('.job');reveal('.ach>div');reveal('.proj');reveal('.edu .card');reveal('.cert .card',{duration:.6});reveal('#skillgrid .card',{duration:.7});reveal('.ci>*',{duration:.6});
+ $$('.vis>.in').forEach(v=>gsap.fromTo(v,{yPercent:-4},{yPercent:4,ease:'none',scrollTrigger:{trigger:v.parentNode,scrub:true}}));
+}
+
+/* cursor */
+const cur=$('.cur');
+if(matchMedia('(hover:hover)').matches&&!reduce){
+ let x=0,y=0,cx=0,cy=0;
+ addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;cur.style.opacity=1});
+ (function f(){cx+=(x-cx)*.18;cy+=(y-cy)*.18;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(f)})();
+ $$('a,button,.card,.proj').forEach(el=>{el.addEventListener('mouseenter',()=>cur.classList.add('h'));el.addEventListener('mouseleave',()=>cur.classList.remove('h'))});
+}
+
+</script>
+</body>
+</html>
